@@ -284,6 +284,47 @@ if ($stateData != '' && isset($i2c_properties[0]) && isset($i2c_properties[0]['I
                     $commands[] = array('NUM' => $property['NUM'], 'COMMAND' => 'humidity', 'INDEX' => 3, 'VALUE' => $humidity);
                 }
             }
+        } elseif ($property['COMMAND'] == 'i2c_md4cm_sda') {
+            // MegaD-4CM: 4-канальный измеритель переменного тока (I2C).
+            // Порт SDA хранится в NUM, порт SCL — в ADD_NUM.
+            $sda = (int)$property['NUM'];
+            $scl = (int)$property['ADD_NUM'];
+            if (!$sda) continue;
+
+            $data = '';
+            if (isset($states[$sda]) && preg_match('/IN\d+:/', $states[$sda])) {
+                $data = $states[$sda];
+            }
+            if ($data == '' && !$quick) {
+                $url = 'http://' . $record['IP'] . '/' . $record['PASSWORD'] . '/?pt=' . $sda . '&cmd=get';
+                $data = getURL($url, 0);
+            }
+
+            $channels = 0;
+            if ($data != '' && preg_match_all('/IN(\d+):([\-\d\.]+)/', $data, $m, PREG_SET_ORDER)) {
+                foreach ($m as $pair) {
+                    $channel = (int)$pair[1];
+                    if ($channel < 1 || $channel > 4 || !is_numeric($pair[2])) continue;
+                    $commands[] = array('NUM' => $sda, 'COMMAND' => 'current', 'INDEX' => $channel, 'VALUE' => (float)$pair[2]);
+                    $channels++;
+                }
+            }
+
+            // Резервный вариант для прошивок, которые не отдают IN1..IN4 через cmd=get
+            if (!$channels && !$quick && $scl) {
+                for ($channel = 1; $channel <= 4; $channel++) {
+                    $url = 'http://' . $record['IP'] . '/' . $record['PASSWORD'] . '/?pt=' . $sda . '&scl=' . $scl . '&i2c_dev=md4cm&i2c_par=' . $channel;
+                    $value = getURL($url, 0);
+                    if (is_numeric($value)) {
+                        $commands[] = array('NUM' => $sda, 'COMMAND' => 'current', 'INDEX' => $channel, 'VALUE' => (float)$value);
+                        $channels++;
+                    }
+                }
+            }
+
+            if (gr('debug')) {
+                dprint("MegaD-4CM pt=$sda scl=$scl channels=$channels data=$data", false);
+            }
         }
     }
 }
