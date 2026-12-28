@@ -97,6 +97,8 @@ $dictionary = array(
 	'MEGAD_LOG_RESULT' => 'Результат: %s',
 	'MEGAD_GSM_WARNING_ALARM_STATUS' => 'GSM: статус предупреждения/тревоги',
 	'MEGAD_ERROR' => 'Ошибка',
+	'MEGAD_LOG_CYCLE_START' => 'запущен',
+	'MEGAD_LOG_CYCLE_CLOSED' => 'Неожиданное завершение цикла: %s',
 );
 
 foreach ($dictionary as $key => $value) {

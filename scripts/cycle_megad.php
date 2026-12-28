@@ -10,7 +10,23 @@ include_once("./load_settings.php");
 include_once(DIR_MODULES . "control_modules/control_modules.class.php");
 $ctl = new control_modules();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+$megad_lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+if ($megad_lang === 'ua') {
+    $megad_lang = 'uk';
+}
+if ($megad_lang !== '' && file_exists(ROOT . 'languages/megad_' . $megad_lang . '.php')) {
+    include_once(ROOT . 'languages/megad_' . $megad_lang . '.php');
+}
+if (file_exists(ROOT . 'languages/megad_default.php')) {
+    include_once(ROOT . 'languages/megad_default.php');
+}
+function megad_text($key, $default)
+{
+    $name = 'LANG_' . $key;
+    return defined($name) ? constant($name) : $default;
+}
+
+echo date("H:i:s") . " " . megad_text('MEGAD_LOG_CYCLE_START', 'running') . " " . basename(__FILE__) . PHP_EOL;
 $latest_check=0;
 $checkEvery=5; // poll every 5 seconds
 while (1)
@@ -28,4 +44,4 @@ while (1)
    }
    sleep(1);
 }
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf(megad_text('MEGAD_LOG_CYCLE_CLOSED', 'Unexpected close of cycle: %s'), basename(__FILE__)));
