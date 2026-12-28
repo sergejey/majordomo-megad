@@ -6,10 +6,10 @@
 <!-- Table 'megaddevices' edit -->
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
     [#if OK#]
-    <div class="alert alert-success">Data has been saved</div>
+    <div class="alert alert-success"><#LANG_DATA_SAVED#></div>
     [#endif OK#]
     [#if ERR#]
-    <div class="alert alert-error">Please fill out all required fields</div>
+    <div class="alert alert-error"><#LANG_FILLOUT_REQURED#></div>
     [#endif ERR#]
     <fieldset>
         [#if ID=""#]
@@ -34,7 +34,7 @@
         [#if NEED_ADD_PORT="1"#]
         <div class="form-group">
             <label class="col-lg-3 control-label">
-                <#LANG_PORT#> [#if I2C="1"#] SCL[#else#](add.)[#endif#]:
+                <#LANG_PORT#> [#if I2C="1"#] SCL[#else#](<#LANG_MEGAD_ADD_PORT_SHORT#>)[#endif#]:
             </label>
             <div class="col-lg-4"><input type="text" class="form-control" name="add_num" value="[#PROPERTY_ADD_NUM#]"></div>
         </div>
@@ -70,7 +70,7 @@
         [#if NEW_PROPERTY!="1"#]
         <div class="form-group">
             <label class="col-lg-3 control-label">
-                ECMD (default action):
+                <#LANG_MEGAD_ECMD_DEFAULT_ACTION#>:
             </label>
             <div class="col-lg-4">[#PROPERTY_ECMD#]
                 <a href="http://<#IP#>/<#PASSWORD#>/?pt=[#PROPERTY_NUM#]" class="btn btn-default" target="_blank"><i class="glyphicon glyphicon-wrench"></i></a>
@@ -80,7 +80,7 @@
 
         <div class="form-group">
             <label class="col-lg-3 control-label">
-                Skip default action:
+                <#LANG_MEGAD_SKIP_DEFAULT_ACTION#>:
             </label>
             <div class="col-lg-4">
                 <input type="radio" name="skip_default" value="1"[#if PROPERTY_SKIP_DEFAULT="1"#] checked[#endif#]> <#LANG_YES#>
@@ -98,15 +98,15 @@
                     <option value=""></option>
                     <option value="input"[#if PROPERTY_COMMAND="input"#] selected[#endif#]>IN</option>
                     <option value="output"[#if PROPERTY_COMMAND="output"#] selected[#endif#]>OUT</option>
-                    <option value="counter"[#if PROPERTY_COMMAND="counter"#] selected[#endif#]>Counter</option>
-                    <option value="click"[#if PROPERTY_COMMAND="click"#] selected[#endif#]>Click</option>
-                    <option value="double_click"[#if PROPERTY_COMMAND="double_click"#] selected[#endif#]>Double Click</option>
-                    <option value="long_press"[#if PROPERTY_COMMAND="long_press"#] selected[#endif#]>Long press</option>
-                    <option value="release"[#if PROPERTY_COMMAND="release"#] selected[#endif#]>Release</option>
+                    <option value="counter"[#if PROPERTY_COMMAND="counter"#] selected[#endif#]><#LANG_MEGAD_CMD_COUNTER#></option>
+                    <option value="click"[#if PROPERTY_COMMAND="click"#] selected[#endif#]><#LANG_MEGAD_CMD_CLICK#></option>
+                    <option value="double_click"[#if PROPERTY_COMMAND="double_click"#] selected[#endif#]><#LANG_MEGAD_CMD_DOUBLE_CLICK#></option>
+                    <option value="long_press"[#if PROPERTY_COMMAND="long_press"#] selected[#endif#]><#LANG_MEGAD_CMD_LONG_PRESS#></option>
+                    <option value="release"[#if PROPERTY_COMMAND="release"#] selected[#endif#]><#LANG_MEGAD_CMD_RELEASE#></option>
                     <option value="adc"[#if PROPERTY_COMMAND="adc"#] selected[#endif#]>ADC</option>
                     <option value="dsen"[#if PROPERTY_COMMAND="dsen"#] selected[#endif#]>DSen</option>
-                    <option value="temperature"[#if PROPERTY_COMMAND="temperature"#] selected[#endif#]>Temperature</option>
-                    <option value="humidity"[#if PROPERTY_COMMAND="humidity"#] selected[#endif#]>Humidity</option>
+                    <option value="temperature"[#if PROPERTY_COMMAND="temperature"#] selected[#endif#]><#LANG_MEGAD_CMD_TEMPERATURE#></option>
+                    <option value="humidity"[#if PROPERTY_COMMAND="humidity"#] selected[#endif#]><#LANG_MEGAD_CMD_HUMIDITY#></option>
                     <option value="pm1"[#if PROPERTY_COMMAND="pm1"#] selected[#endif#]>PM 1</option>
                     <option value="pm2.5"[#if PROPERTY_COMMAND="pm2.5"#] selected[#endif#]>PM 2.5</option>
                     <option value="pm10"[#if PROPERTY_COMMAND="pm10"#] selected[#endif#]>PM 10</option>
@@ -117,19 +117,19 @@
                     #-->
                     <option value="i2c_htu21d_sda"[#if PROPERTY_COMMAND="i2c_htu21d_sda"#] selected[#endif#]>I2C htu21d (SDA)</option>
                     <option value="i2c_ptsensor"[#if PROPERTY_COMMAND="i2c_ptsensor"#] selected[#endif#]>I2C PTsensor (SDA)</option>
-                    <option value="i2c_scd4x_sda"[#if PROPERTY_COMMAND="i2c_scd4x_sda"#] selected[#endif#]>I2C Air Quality - SCD4x (SDA)</option>
-                    <option value="i2c_16i_xt_sda"[#if PROPERTY_COMMAND="i2c_16i_xt_sda"#] selected[#endif#]>I2C MegaD-16I-XT Inputs (SDA)</option>
-                    <option value="i2c_16ir_xt_sda"[#if PROPERTY_COMMAND="i2c_16ir_xt_sda"#] selected[#endif#]>I2C MegaD-16IR-XT Relays (SDA)</option>
+                    <option value="i2c_scd4x_sda"[#if PROPERTY_COMMAND="i2c_scd4x_sda"#] selected[#endif#]><#LANG_MEGAD_CMD_I2C_SCD4X#></option>
+                    <option value="i2c_16i_xt_sda"[#if PROPERTY_COMMAND="i2c_16i_xt_sda"#] selected[#endif#]><#LANG_MEGAD_CMD_I2C_16I_XT#></option>
+                    <option value="i2c_16ir_xt_sda"[#if PROPERTY_COMMAND="i2c_16ir_xt_sda"#] selected[#endif#]><#LANG_MEGAD_CMD_I2C_16IR_XT#></option>
                     <option value="i2c_16pwm_sda"[#if PROPERTY_COMMAND="i2c_16pwm_sda"#] selected[#endif#]>I2C MegaD-16PWM (SDA)</option>
-                    <option value="i2c_md4cm_sda"[#if PROPERTY_COMMAND="i2c_md4cm_sda"#] selected[#endif#]>I2C MegaD-4CM Current (SDA)</option>
+                    <option value="i2c_md4cm_sda"[#if PROPERTY_COMMAND="i2c_md4cm_sda"#] selected[#endif#]><#LANG_MEGAD_CMD_I2C_MD4CM#></option>
                     <!--#
                     <option value="i2c_bmp180"[#if PROPERTY_COMMAND="i2c_bmp180"#] selected[#endif#]>I2C bmp180 (coming soon)</option>
                     <option value="i2c_tsl2591"[#if PROPERTY_COMMAND="i2c_tsl2591"#] selected[#endif#]>I2C tsl2591 (coming soon)</option>
                     <option value="i2c_ssd1306"[#if PROPERTY_COMMAND="i2c_ssd1306"#] selected[#endif#]>I2C ssd1306 (coming soon)</option>
                     #-->
-                    <option value="inttemp"[#if PROPERTY_COMMAND="inttemp"#] selected[#endif#]>Internal temp. sensor</option>
-                    <option value="raw"[#if PROPERTY_COMMAND="raw"#] selected[#endif#]>RAW command</option>
-                    <option value="alarm"[#if PROPERTY_COMMAND="alarm"#] selected[#endif#]>ALARM</option>
+                    <option value="inttemp"[#if PROPERTY_COMMAND="inttemp"#] selected[#endif#]><#LANG_MEGAD_CMD_INTTEMP#></option>
+                    <option value="raw"[#if PROPERTY_COMMAND="raw"#] selected[#endif#]><#LANG_MEGAD_CMD_RAW#></option>
+                    <option value="alarm"[#if PROPERTY_COMMAND="alarm"#] selected[#endif#]><#LANG_MEGAD_CMD_ALARM#></option>
                 </select>
             </div>
         </div>
@@ -171,7 +171,7 @@
         [#if (PROPERTY_COMMAND=="output") || (PROPERTY_COMMAND=="input")#]
         <div class="form-group">
             <label class="col-lg-3 control-label">
-                Invert value
+                <#LANG_MEGAD_INVERT_VALUE#>
             </label>
             <div class="col-lg-4">
                 <input type="radio" name="reverse" value="1"[#if PROPERTY_REVERSE="1"#] checked[#endif#]> <#LANG_YES#>
@@ -187,8 +187,8 @@
                 &nbsp;
             </label>
             <div class="col-lg-4">
-                <a href="#" onclick="return switchMegaDDevice([#PROPERTY_DEVICE_ID#],[#PROPERTY_NUM#],1,'switchResult[#PROPERTY_ID#]');">ON</a> |
-                <a href="#" onclick="return switchMegaDDevice([#PROPERTY_DEVICE_ID#],[#PROPERTY_NUM#],0,'switchResult[#PROPERTY_ID#]');">OFF</a>
+                <a href="#" onclick="return switchMegaDDevice([#PROPERTY_DEVICE_ID#],[#PROPERTY_NUM#],1,'switchResult[#PROPERTY_ID#]');"><#LANG_ON#></a> |
+                <a href="#" onclick="return switchMegaDDevice([#PROPERTY_DEVICE_ID#],[#PROPERTY_NUM#],0,'switchResult[#PROPERTY_ID#]');"><#LANG_OFF#></a>
                 <span  id="switchResult[#PROPERTY_ID#]"></span>
             </div>
         </div>

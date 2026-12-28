@@ -30,6 +30,17 @@ class megad extends module
     }
 
     /**
+     * Localized module text with English fallback
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $name = 'LANG_' . $key;
+        return defined($name) ? constant($name) : $default;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -270,7 +281,7 @@ class megad extends module
             if ($result) {
                 echo "OK: " . $result;
             } else {
-                echo "Error";
+                echo $this->t('MEGAD_ERROR', 'Error');
             }
             exit;
         }
@@ -473,7 +484,7 @@ class megad extends module
         if (!$rec['ID']) {
             $rec = SQLSelectOne("SELECT * FROM megaddevices WHERE IP='" . $ip . "'");
             if ($this->config['API_DEBUG']) {
-                debmes('found by ip '.$rec['ID'],'megad');
+                debmes(sprintf($this->t('MEGAD_LOG_FOUND_BY_IP', 'found by ip %s'), $rec['ID']), 'megad');
             }
         }
 
@@ -766,11 +777,11 @@ class megad extends module
         if ($device['ID']) {
             $url = 'http://' . $device['IP'] . '/' . $device['PASSWORD'] . '/?' . ($custom ? '' : 'cmd=') . $command;
             if ($this->config['API_DEBUG']) {
-                DebMes("Sending command: $url", 'megad');
+                DebMes(sprintf($this->t('MEGAD_LOG_SENDING_COMMAND', 'Sending command: %s'), $url), 'megad');
             }
             $response = getURL($url, 0);
             if ($this->config['API_DEBUG']) {
-                DebMes("Command response: $response", 'megad');
+                DebMes(sprintf($this->t('MEGAD_LOG_COMMAND_RESPONSE', 'Command response: %s'), $response), 'megad');
             }
             return $response;
         } else {
@@ -803,7 +814,7 @@ class megad extends module
             $prop['COMMAND_INDEX'] = '';
             $prop['CURRENT_VALUE'] = 0;
             $prop['CURRENT_VALUE_STRING'] = 0;
-            $prop['COMMENT'] = 'GSM WARNING ALARM STATUS';
+            $prop['COMMENT'] = $this->t('MEGAD_GSM_WARNING_ALARM_STATUS', 'GSM WARNING ALARM STATUS');
             $old_value = $prop['CURRENT_VALUE_STRING'];
             $prop['UPDATED'] = date('Y-m-d H:i:s');
             $prop['ID'] = SQLInsert('megadproperties', $prop);
@@ -839,11 +850,11 @@ class megad extends module
         if ($device['ID']) {
             $url = 'http://' . $device['IP'] . '/' . $device['PASSWORD'] . '/?cmd=S:' . $command;
             if ($this->config['API_DEBUG']) {
-                DebMes("Sending alarm command: $url", 'megad');
+                DebMes(sprintf($this->t('MEGAD_LOG_SENDING_ALARM', 'Sending alarm command: %s'), $url), 'megad');
             }
             $response = getURL($url, 0);
             if ($this->config['API_DEBUG']) {
-                DebMes("Alarm command response: $response", 'megad');
+                DebMes(sprintf($this->t('MEGAD_LOG_ALARM_RESPONSE', 'Alarm command response: %s'), $response), 'megad');
             }
             return $response;
         } else {

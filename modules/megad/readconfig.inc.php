@@ -28,8 +28,8 @@ if (!preg_match('/OK/', $data) && $local_ip) {
 //dprint(LoadFile($config_file));
 
 if ($this->config['API_DEBUG']) {
-    DebMes("Config request:\n" . $url, 'megad');
-    DebMes("Config response:\n" . $data, 'megad');
+    DebMes($this->t('MEGAD_LOG_CONFIG_REQUEST', 'Config request:') . "\n" . $url, 'megad');
+    DebMes($this->t('MEGAD_LOG_CONFIG_RESPONSE', 'Config response:') . "\n" . $data, 'megad');
 }
 
 if (preg_match('/OK/', $data)) {
