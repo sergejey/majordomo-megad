@@ -1,16 +1,16 @@
 [#if RESULT!=""#]
-<legend>Command result</legend>
+<legend><#LANG_MEGAD_COMMAND_RESULT#></legend>
 <p>[#RESULT#]</p>
 [#endif#]
 
 
-<legend>Server change</legend>
+<legend><#LANG_MEGAD_SERVER_CHANGE#></legend>
 
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
- Server IP-address:
+ <#LANG_MEGAD_SERVER_IP#>:
  </label>
  <div class="col-lg-2">
   <input type="text" name="server_ip" value="" class="form-control">
@@ -19,7 +19,7 @@
 
 <div class="form-group">
  <label class="col-lg-2 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
- Server Script:
+ <#LANG_MEGAD_SERVER_SCRIPT#>:
  </label>
  <div class="col-lg-2">
   <input type="text" name="server_script" value="megad.php" class="form-control">
@@ -41,13 +41,13 @@
 </form>
 
 
-<legend>Address change</legend>
+<legend><#LANG_MEGAD_ADDRESS_CHANGE#></legend>
 
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
 <div class="form-group">
  <label class="col-lg-2 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
- Set new IP-address:
+ <#LANG_MEGAD_SET_NEW_IP#>:
  </label>
  <div class="col-lg-2">
   <input type="text" name="ip" value="[#IP#]" class="form-control">
@@ -67,7 +67,7 @@
 </fieldset>
 </form>
 
-<legend>Firmware update</legend>
+<legend><#LANG_MEGAD_FIRMWARE_UPDATE#></legend>
 
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
@@ -76,7 +76,7 @@
  &nbsp;
  </label>
  <div class="col-lg-2">
-  <input type="checkbox" name="beta" value="1"> use beta-version
+  <input type="checkbox" name="beta" value="1"> <#LANG_MEGAD_USE_BETA#>
  </div>
 </div>
 
@@ -85,7 +85,7 @@
  &nbsp;
  </label>
  <div class="col-lg-2">
-  <input type="checkbox" name="clear" value="1"> clear EEPROM
+  <input type="checkbox" name="clear" value="1"> <#LANG_MEGAD_CLEAR_EEPROM#>
  </div>
 </div>
 
@@ -104,7 +104,7 @@
 </fieldset>
 </form>
 
-<legend>Advanced config</legend>
+<legend><#LANG_MEGAD_ADVANCED_CONFIG#></legend>
 
 
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
@@ -112,7 +112,7 @@
 
 <div class="form-group">
         <div class="col-lg-offset-2 col-lg-2">
-         <a href="http://[#IP#]/[#PASSWORD#]" target=_blank>Manual config</a>
+         <a href="http://[#IP#]/[#PASSWORD#]" target=_blank><#LANG_MEGAD_MANUAL_CONFIG#></a>
         </div>
 </div>
 
@@ -120,7 +120,7 @@
 <div class="form-group">
 
         <div class="col-lg-offset-2 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary">Read config</button>
+ <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_MEGAD_READ_CONFIG#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">
@@ -138,7 +138,7 @@
 
 <div class="form-group">
  <label class="col-lg-2 control-label"[#if ERR_CONFIG#] style="color:red;font-weight:bold"[#endif#]>
- Current config:
+ <#LANG_MEGAD_CURRENT_CONFIG#>:
  </label>
  <div class="col-lg-10">
   <textarea name="config" class="form-control" rows="5">[#CONFIG#]</textarea>
@@ -147,7 +147,7 @@
 
 <div class="form-group">
         <div class="col-lg-offset-2 col-lg-2">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary">Write config</button>
+ <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_MEGAD_WRITE_CONFIG#></button>
 <input type="hidden" name="id" value="<#ID#>">
 <input type="hidden" name="view_mode" value="<#VIEW_MODE#>">
 <input type="hidden" name="edit_mode" value="<#EDIT_MODE#>">

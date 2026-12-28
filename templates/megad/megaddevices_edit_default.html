@@ -2,10 +2,10 @@
 <!-- Table 'megaddevices' edit -->
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 [#if OK#]
-<div class="alert alert-success">Data has been saved</div>
+<div class="alert alert-success"><#LANG_DATA_SAVED#></div>
 [#endif OK#]
 [#if ERR#]
-<div class="alert alert-error">Please fill out all required fields</div>
+<div class="alert alert-error"><#LANG_FILLOUT_REQURED#></div>
 [#endif ERR#]
 <fieldset>
 [#if ID=""#]
@@ -22,7 +22,7 @@
 
  <div class="form-group">
   <label class="col-lg-3 control-label">
-   <#LANG_TYPE#> (контроллер):
+   <#LANG_TYPE#> (<#LANG_MEGAD_CONTROLLER#>):
   </label>
   <div class="col-lg-4">
    <select name="type_main" class="form-control">
@@ -53,7 +53,7 @@
 
 <div class="form-group">
  <label class="col-lg-3 control-label">
- Megad-ID:
+ <#LANG_MEGAD_MDID#>:
  </label>
  <div class="col-lg-4"><input type="text" class="form-control" name="mdid" value="[#MDID#]" ></div>
 </div>
@@ -69,7 +69,7 @@
 
 <div class="form-group">
  <label class="col-lg-3 control-label"[#if ERR_PASSWORD#] style="color:red;font-weight:bold"[#endif#]>
- PASSWORD ("sec" by default):
+ <#LANG_MEGAD_PASSWORD_HINT#>:
  </label>
  <div class="col-lg-4"><input type="text" class="form-control" name="password" value="[#PASSWORD#]" ></div>
 </div>
@@ -80,7 +80,7 @@
   </label>
   <div class="col-lg-4">
    <select name="i2c_version" class="form-control">
-    <option value="1"[#if I2C_VERSION="1"#] selected[#endif#]>V1 (software)</option>
+    <option value="1"[#if I2C_VERSION="1"#] selected[#endif#]><#LANG_MEGAD_I2C_V1#></option>
     <option value="2"[#if I2C_VERSION="2"#] selected[#endif#]>V2</option>
    </select>
   </div>
@@ -88,7 +88,7 @@
 
  <div class="form-group">
   <label class="col-lg-3 control-label">
-   Ответ по-умолчанию:
+   <#LANG_MEGAD_DEFAULT_RESPONSE#>:
   </label>
   <div class="col-lg-4">
    <select name="default_behavior" class="form-control">
@@ -100,7 +100,7 @@
 
  <div class="form-group">
   <label class="col-lg-3 control-label">
-   Уставливать сохраненный статус после перезагрузки:
+   <#LANG_MEGAD_RESTORE_ON_REBOOT#>:
   </label>
   <div class="col-lg-4">
    <select name="restore_on_reboot" class="form-control">

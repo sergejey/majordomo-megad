@@ -7,11 +7,11 @@ if ($all) {
     $stateData = $all;
 } else {
     if ($this->config['API_DEBUG']) {
-        DebMes("Reading state:\n" . $url, 'megad');
+        DebMes($this->t('MEGAD_LOG_READING_STATE', 'Reading state:') . "\n" . $url, 'megad');
     }
     $stateData = getURL($url, 0);
     if ($this->config['API_DEBUG']) {
-        DebMes("State response:\n" . $stateData, 'megad');
+        DebMes($this->t('MEGAD_LOG_STATE_RESPONSE', 'State response:') . "\n" . $stateData, 'megad');
     }
 }
 if (gr('debug')) {
